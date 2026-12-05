@@ -9,16 +9,21 @@ function HeadlineSummaryBulletImgInset(props) {
         <h3>{props.headline}</h3>
         <p>{props.summary}</p>
         <ul>
-            {/* Loop through the array using map() */}
             {strings.map((item, index) => (
                 // Assign a unique key to each list item
                 <li key={index}>
-                    {item}
+                    {typeof item === 'object' && item !== null && !React.isValidElement(item) && 'label' in item ? (
+                        <>
+                            <strong>{item.label}:</strong> {item.text}
+                        </>
+                    ) : (
+                        item
+                    )}
                 </li>
             ))}
         </ul>
         {props.img && <Image fluid src={props.img} />}
-        {props.source && <h6><a href={props.sourceLink}>{props.source}</a></h6>}
+        {props.source && <h6><a href={props.sourceLink} target="_blank" rel="noopener noreferrer">{props.source}</a></h6>}
         <br></br>
         <br></br>
     </div>

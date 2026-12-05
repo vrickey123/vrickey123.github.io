@@ -1,7 +1,7 @@
 import './App.css';
 import Strings from './res/strings';
 import Dimens from './res/dimens';
-import { Alert, Container, Image, Row, Col } from 'react-bootstrap';
+import { Accordion, Alert, Card, Container, Image, Row, Col } from 'react-bootstrap';
 import StretchedLinkedData from './data/StretchedLinkData';
 import TableContent from './data/TableContent';
 import TopNavBar from './ui/TopNavBar';
@@ -14,29 +14,31 @@ import Divider from './ui/Divider';
 import RightAlignedTableContentRow from './ui/TableContentRow';
 import RoleItem from './ui/RoleItem';
 import HeadlineSummaryBulletImgInset from './ui/HeadlineSummaryBulletImgInset';
-import FourImgCaptionInset from './ui/FourImgCaptionInset';
 import imgMvi from './assets/panel-mvi.png';
 import imgWebshop from './assets/panel-wsj-2026-01-webshop-v1.png';
 import imgPerformance from './assets/panel-performance.png';
 import imgRedesign from './assets/panel-redesign.png';
 import imgCompose from './assets/panel-compose.png'
-import imgPyramid from './assets/img-test-pyramid.png';
 import imgPyramid5 from './assets/img-android-5-layer-test-pyramid-markup.png';
 import imgThreeEnv from './assets/img-three-env.png';
 import imgMultiApp from './assets/img-multimodule-app.png';
 import imgCleanArch from './assets/img-bobkt-6-layer-clean-architecture.png';
 import imgTrunkScale from './assets/img-trunk-scale.png';
-import imgApi from './assets/img-api.png';
-import imgFigma from './assets/img-figma.svg.png';
-import imgGantt from './assets/img-gantt-square.png';
-import imgCollab from './assets/img-discovery-collaboration.png';
-import imgAnalytics from './assets/img-google-analytics.svg.png';
-import imgPlatform from './assets/panel-wsj-2026-01.png';
+import imgCollab from './assets/img-discovery-collaboration-breakout-labels.png';
+import imgPlatform from './assets/panel-wsj-2026-01-blue.png';
 import imgMountains from './assets/img-mountains.jpg';
-import imgThreeHorsemen from './assets/img-three-horsemen-ai-productivity-bobkt-style.jpg';
-import imgBobktLogo from './assets/img-bobkt-compose-agent-skills-logo.jpg';
+import imgThreeHorsemen from './assets/panel-three-horsemen-ai-productivity-bobkt-style.jpg';
+import imgBobktLogo from './assets/panel-bobkt-compose-agent-skills-logo.jpg';
 import imgAgenticWorkflow from './assets/img-algomonster-multi-agent-orchestration-graph.png';
 import imgFactoryArms from './assets/img-factory-arms-gears-playbook-bobkt-style.jpg';
+
+const renderWhyAlert = (why) => (
+  <Alert variant="info">
+    <div><strong>{why.title}</strong></div>
+    <div>{why.pro}</div>
+    <div>{why.con}</div>
+  </Alert>
+);
 
 function App() {
   return (
@@ -54,8 +56,6 @@ function App() {
             <p className="lead">{Strings.ABOUT_DESCRIPTION}</p>
             <p>{Strings.ABOUT_DESCRIPTION_P1}</p>
             <p>{Strings.ABOUT_DESCRIPTION_P2}</p>
-            <p>{Strings.ABOUT_DESCRIPTION_P3}</p>
-            <p>{Strings.ABOUT_DESCRIPTION_P4}</p>
           </Col>
         </Row>
         <h2 className="display-2" id="wsj">{Strings.WSJ}</h2>
@@ -74,42 +74,27 @@ function App() {
             <RoleItem
                 title={Strings.ROLES_STAFF}
                 date={Strings.ROLES_STAFF_DATE}
-                summaries={[
-                    Strings.ROLES_STAFF_TECH_LEAD,
-                    Strings.ROLES_STAFF_APP_PLATFORM,
-                    Strings.ROLES_STAFF_WEBSHOP,
-                    Strings.ROLES_STAFF_MODERNIZATION,
-                    Strings.ROLES_STAFF_CICD,
-                    Strings.ROLES_STAFF_RELEASES,
-                    Strings.ROLES_STAFF_MENTORSHIP
-                ]} />
+                summaries={[Strings.ROLES_STAFF_SUMMARY]} />
             <RoleItem
                 title={Strings.ROLES_LEAD}
                 date={Strings.ROLES_LEAD_DATE}
-                summaries={[
-                    Strings.ROLES_LEAD_API,
-                    Strings.ROLES_LEAD_MULTIPLATFORM
-                ]} />
+                summaries={[Strings.ROLES_LEAD_SUMMARY]} />
             <RoleItem
                 title={Strings.ROLES_SENIOR}
                 date={Strings.ROLES_SENIOR_DATE}
-                summaries={[
-                    Strings.ROLES_SENIOR_EXPERIMENTAL,
-                    Strings.ROLES_SENIOR_LOGIN_SUB
-                ]} />
+                summaries={[Strings.ROLES_SENIOR_SUMMARY]} />
             <RoleItem
                 title={Strings.ROLES_SOFTWARE}
                 date={Strings.ROLES_SOFTWARE_DATE}
-                summaries={[
-                    Strings.ROLES_SOFTWARE_REDESIGN
-                ]} />
-            <Divider
-              height={Dimens.DIVIDER_HEIGHT} />
+                summaries={[Strings.ROLES_SOFTWARE_SUMMARY]} />
+            <p className="mb-5"><a href={Strings.URL_RESUME} target="_blank" rel="noopener noreferrer">{Strings.ROLES_RESUME_LINK}</a></p>
+            <h1>{Strings.PROJECT_SNAPSHOTS_TITLE}</h1>
+            <h2 className="text-muted">{Strings.PROJECT_SNAPSHOTS_SUBTITLE}</h2>
             <LeftAlignedImageContentRow
-              title={Strings.REDESIGN_TITLE}
-              subtitle={Strings.REDESIGN_SUBTITLE}
-              summary={Strings.REDESIGN_SUMMARY}
-              img={imgRedesign} />
+              title={Strings.PLATFORM_TITLE}
+              subtitle={Strings.PLATFORM_SUBTITLE}
+              summary={Strings.PLATFORM_SUMMARY}
+              img={imgPlatform} />
             <Divider
               height={Dimens.DIVIDER_HEIGHT} />
             <RightAlignedImageContentRow
@@ -120,33 +105,36 @@ function App() {
             <Divider
               height={Dimens.DIVIDER_HEIGHT} />
             <LeftAlignedImageContentRow
-              title={Strings.ARCH_TITLE}
-              subtitle={Strings.ARCH_SUBTITLE}
-              summary={Strings.ARCH_SUMMARY}
-              img={imgMvi} />
-            <Divider
-              height={Dimens.DIVIDER_HEIGHT} />
-            <RightAlignedImageContentRow
-              title={Strings.UI_TITLE}
-              subtitle={Strings.UI_SUBTITLE}
-              summary={Strings.UI_SUMMARY}
-              img={imgCompose} />
-            <Divider
-              height={Dimens.DIVIDER_HEIGHT} />
-            <LeftAlignedImageContentRow
-              title={Strings.GRAPH_TITLE}
-              subtitle={Strings.GRAPH_SUBTITLE}
-              summary={Strings.GRAPH_SUMMARY}
-              img={imgPerformance} />
-            <Divider
-              height={Dimens.DIVIDER_HEIGHT} />
-            <RightAlignedImageContentRow
-              title={Strings.PLATFORM_TITLE}
-              subtitle={Strings.PLATFORM_SUBTITLE}
-              summary={Strings.PLATFORM_SUMMARY}
-              img={imgPlatform} />
-            <Divider
-              height={Dimens.DIVIDER_HEIGHT} />
+              title={Strings.REDESIGN_TITLE}
+              subtitle={Strings.REDESIGN_SUBTITLE}
+              summary={Strings.REDESIGN_SUMMARY}
+              img={imgRedesign} />
+            <Accordion className="mt-4 mb-5">
+              <Accordion.Item eventKey="0">
+                <Accordion.Header>{Strings.PROJECT_SNAPSHOTS_ACCORDION_TITLE}</Accordion.Header>
+                <Accordion.Body>
+                  <LeftAlignedImageContentRow
+                    title={Strings.ARCH_TITLE}
+                    subtitle={Strings.ARCH_SUBTITLE}
+                    summary={Strings.ARCH_SUMMARY}
+                    img={imgMvi} />
+                  <Divider
+                    height={Dimens.DIVIDER_HEIGHT} />
+                  <RightAlignedImageContentRow
+                    title={Strings.UI_TITLE}
+                    subtitle={Strings.UI_SUBTITLE}
+                    summary={Strings.UI_SUMMARY}
+                    img={imgCompose} />
+                  <Divider
+                    height={Dimens.DIVIDER_HEIGHT} />
+                  <LeftAlignedImageContentRow
+                    title={Strings.GRAPH_TITLE}
+                    subtitle={Strings.GRAPH_SUBTITLE}
+                    summary={Strings.GRAPH_SUMMARY}
+                    img={imgPerformance} />
+                </Accordion.Body>
+              </Accordion.Item>
+            </Accordion>
           </Col>
         </Row>
         <h2 className="display-2" id="opensource">{Strings.OPEN_SOURCE}</h2>
@@ -156,14 +144,8 @@ function App() {
               header={Strings.BOBKT_SKILLS_HEADER}
               title={Strings.BOBKT_SKILLS_TITLE}
               summary={Strings.BOBKT_SKILLS_SUMMARY}
-              gitHubUrl={Strings.URL_GITHUB_BOBKT_SKILLS} />
-          </Col>
-          <Col>
-            <OpenSourceCard
-              header={Strings.ANDROID_KOTLIN}
-              title={Strings.BOBKT_WEATHER_TITLE}
-              summary={Strings.BOBKT_WEATHER_SUMMARY}
-              gitHubUrl={Strings.URL_GITHUB_BOBKT_WEATHER} />
+              gitHubUrl={Strings.URL_GITHUB_BOBKT_SKILLS}
+              sampleAppUrl={Strings.URL_GITHUB_BOBKT_WEATHER} />
           </Col>
           <Col>
             <OpenSourceCard
@@ -172,8 +154,6 @@ function App() {
               summary={Strings.MET_SUMMARY}
               gitHubUrl={Strings.URL_GITHUB_MET} />
           </Col>
-        </Row>
-        <Row xs={1} md={3} className="g-4 mb-5">
           <Col>
             <OpenSourceCard
               header={Strings.ANDROID_KOTLIN}
@@ -181,99 +161,6 @@ function App() {
               summary={Strings.COMPOSE_SUMMARY}
               gitHubUrl={Strings.URL_GITHUB_COMPOSE} />
           </Col>
-          <Col>
-            <OpenSourceCard
-              header={Strings.WEB}
-              title={Strings.RESUME_TITLE}
-              summary={Strings.RESUME_SUMMARY}
-              gitHubUrl={Strings.URL_GITHUB_RESUME} />
-          </Col>
-          <Col>
-            <OpenSourceCard
-              header={Strings.ANDROID_KOTLIN}
-              title={Strings.LFWK_NAME}
-              summary={Strings.LFWK_SUMMARY}
-              gitHubUrl={Strings.URL_GITHUB_LFWK}
-              playStoreUrl={Strings.URL_PLAY_LFWK} />
-          </Col>
-        </Row>
-        <Row xs={1} md={3} className="g-4 mb-5">
-          <Col>
-            <OpenSourceCard
-              header={Strings.ANDROID_JAVA}
-              title={Strings.ADAPTER_TITLE}
-              summary={Strings.ADAPTER_SUMMARY}
-              gitHubUrl={Strings.URL_GITHUB_ADAPTER} />
-          </Col>
-          <Col>
-            <OpenSourceCard
-              header={Strings.ANDROID_JAVA}
-              title={Strings.TWITTER_TITLE}
-              summary={Strings.TWITTER_SUMMARY}
-              gitHubUrl={Strings.URL_GITHUB_TWITTER} />
-          </Col>
-        </Row>
-        <h2 className="display-2" id="playbook">{Strings.PLAYBOOK_TITLE}</h2>
-        <h4 className="display-4 text-muted" >{Strings.PLAYBOOK_SUBTITLE}</h4>
-        <p className="lead">{Strings.PLAYBOOK_LEAD}</p>
-        <Row className="mt-5 mb-5">
-            <Col className="justify-content-around">
-                <h1 >{Strings.PLAYBOOK_DISCOVERY}</h1>
-                <h2 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_SUBTITLE}</h2>
-                <br></br>
-                <FourImgCaptionInset
-                    imgOneSrc={imgFigma}
-                    captionOne={Strings.PLAYBOOK_CAPTION_UI}
-                    imgTwoSrc={imgApi}
-                    captionTwo={Strings.PLAYBOOK_CAPTION_API}
-                    imgThreeSrc={imgAnalytics}
-                    captionThree={Strings.PLAYBOOK_CAPTION_ANALYTICS}
-                    imgFourSrc={imgGantt}
-                    captionFour={Strings.PLAYBOOK_CAPTION_GANTT} />
-                <br></br>
-                <h3>{Strings.PLAYBOOK_DISCOVERY_GOAL}</h3>
-                <p>{Strings.PLAYBOOK_DISCOVERY_GOAL_LEAD}</p>
-                <p>{Strings.PLAYBOOK_DISCOVERY_SUMMARY}</p>
-                <h3>{Strings.PLAYBOOK_DISCOVERY_PROCESS}</h3>
-                <ol>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_KICKOFF}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_BREAKOUT}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_REGROUP}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_REPEAT}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_INTAKE}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_CREATE}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_ITERATE}</li>
-                </ol>
-                <Image src={imgCollab} fluid />
-                <h3>{Strings.PLAYBOOK_DISCOVERY_OUTCOME}</h3>
-                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_PRODUCT}</h4>
-                <ul>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_GOAL}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_EXPERIMENT}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_ANALYTICS}</li>
-                </ul>
-                <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_PRODUCT_WHY}</Alert>
-                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_DESIGN}</h4>
-                <ul>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_DESIGN_UI}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_DESIGN_UX}</li>
-                </ul>
-                <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_DESIGN_WHY}</Alert>
-                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_ENGINEERING}</h4>
-                <ul>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_API}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_DIAGRAM}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_SUGGESTED}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_TWO_PAGER}</li>
-                </ul>
-                 <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_WHY}</Alert>
-                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_MANAGER}</h4>
-                <ul>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_GANTT}</li>
-                    <li>{Strings.PLAYBOOK_DISCOVERY_TICKET}</li>
-                </ul>
-                <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_MANAGER_WHY}</Alert>
-            </Col>
         </Row>
         <h2 className="display-2" id="playbook-mobile">{Strings.PLAYBOOK_MOBILE_TITLE}</h2>
         <h4 className="display-4 text-muted">{Strings.PLAYBOOK_MOBILE_SUBTITLE}</h4>
@@ -286,12 +173,18 @@ function App() {
                 <HeadlineSummaryBulletImgInset
                     summary={Strings.PLAYBOOK_MULTIMODULE_SUMMARY}
                     items={[
-                        Strings.PLAYBOOK_MULTIMODULE_SEPARATE,
+                        {
+                            label: Strings.PLAYBOOK_MULTIMODULE_SEPARATE_LABEL,
+                            text: (
+                                <>
+                                    {Strings.PLAYBOOK_MULTIMODULE_SEPARATE_1}
+                                    <a href={Strings.URL_SOLID} target="_blank" rel="noopener noreferrer">{Strings.PLAYBOOK_MULTIMODULE_SOLID_ANCHOR}</a>
+                                    {Strings.PLAYBOOK_MULTIMODULE_SEPARATE_2}
+                                </>
+                            )
+                        },
                         Strings.PLAYBOOK_MULTIMODULE_REUSE,
-                        Strings.PLAYBOOK_MULTIMODULE_TEST,
-                        Strings.PLAYBOOK_MULTIMODULE_SWAP,
-                        Strings.PLAYBOOK_MULTIMODULE_BUILD_TIMES,
-                        Strings.PLAYBOOK_MULTIMODULE_DISTRIBUTION
+                        Strings.PLAYBOOK_MULTIMODULE_TEST
                     ]} />
                 <LeftAlignedImageContentRow
                     title={Strings.PLAYBOOK_UNIDIRECTIONAL_TITLE}
@@ -338,17 +231,6 @@ function App() {
                 <h2 className="text-muted">{Strings.PLAYBOOK_AUTOMATED_TESTING_SUBTITLE}</h2>
                 <br></br>
                 <HeadlineSummaryBulletImgInset
-                    headline={Strings.PLAYBOOK_TEST_PYRAMID_HEADLINE}
-                    summary={Strings.PLAYBOOK_TEST_PYRAMID_SUMMARY}
-                    items={[
-                        Strings.PLAYBOOK_TEST_PYRAMID_UI,
-                        Strings.PLAYBOOK_TEST_PYRAMID_INTEGRATION,
-                        Strings.PLAYBOOK_TEST_PYRAMID_UNIT
-                    ]}
-                    img={imgPyramid}
-                    source={Strings.PLAYBOOK_TEST_PYRAMID_SOURCE}
-                    sourceLink={Strings.URL_ANYMIND} />
-                <HeadlineSummaryBulletImgInset
                     headline={Strings.PLAYBOOK_TEST_PYRAMID_5_HEADLINE}
                     summary={Strings.PLAYBOOK_TEST_PYRAMID_5_SUMMARY}
                     items={[
@@ -384,13 +266,12 @@ function App() {
                     summary={[
                         <>
                             {Strings.PLAYBOOK_AI_BOBKT_INTRO_1}
-                            <a href={Strings.URL_GITHUB_BOBKT_SKILLS}>{Strings.BOBKT_SKILLS_TITLE}</a>
+                            <a href={Strings.URL_GITHUB_BOBKT_SKILLS} target="_blank" rel="noopener noreferrer">{Strings.BOBKT_SKILLS_TITLE}</a>
                             {Strings.PLAYBOOK_AI_BOBKT_INTRO_2}
-                            <a href={Strings.URL_AGENT_SKILLS}>{Strings.PLAYBOOK_AI_BOBKT_SPEC_ANCHOR}</a>
+                            <a href={Strings.URL_AGENT_SKILLS} target="_blank" rel="noopener noreferrer">{Strings.PLAYBOOK_AI_BOBKT_SPEC_ANCHOR}</a>
                             {Strings.PLAYBOOK_AI_BOBKT_INTRO_3}
                         </>,
-                        Strings.PLAYBOOK_AI_BOBKT_GOAL,
-                        Strings.PLAYBOOK_AI_BOBKT_NAME
+                        Strings.PLAYBOOK_AI_BOBKT_GOAL
                     ]}
                     img={imgBobktLogo} />
                 <LeftAlignedImageContentRow
@@ -403,7 +284,11 @@ function App() {
                         Strings.PLAYBOOK_AI_AGENTIC_EVALUATION
                     ]}
                     img={imgAgenticWorkflow}
-                    caption={Strings.PLAYBOOK_AI_AGENTIC_CAPTION} />
+                    caption={(
+                        <a href={Strings.URL_ALGOMONSTER} target="_blank" rel="noopener noreferrer">
+                            {Strings.PLAYBOOK_AI_AGENTIC_CAPTION}
+                        </a>
+                    )} />
                 <RightAlignedImageContentRow
                     title={Strings.PLAYBOOK_AI_LIFECYCLE_TITLE}
                     subtitle={Strings.PLAYBOOK_AI_LIFECYCLE_SUBTITLE}
@@ -411,23 +296,117 @@ function App() {
                     img={imgFactoryArms} />
             </Col>
         </Row>
-        <h2 className="display-2" id="languages">{Strings.LANGUAGES_TITLE}</h2>
+        <h2 className="display-2" id="playbook">{Strings.PLAYBOOK_TITLE}</h2>
+        <h4 className="display-4 text-muted" >{Strings.PLAYBOOK_SUBTITLE}</h4>
+        <p className="lead">{Strings.PLAYBOOK_LEAD}</p>
         <Row className="mt-5 mb-5">
-          <Col className="justify-content-around">
-            <h1 className="text-muted">{Strings.LANGUAGES_COMPUTER}</h1>
-            <h1>{Strings.LANGUAGES_KOTLIN}</h1>
-            <h2>{Strings.LANGUAGES_JAVA}</h2>
-            <h3>{Strings.LANGUAGES_DART}</h3>
-            <h4>{Strings.LANGUAGES_JAVASCRIPT}</h4>
-            <h5>{Strings.TOOLS_TITLE}</h5>
+            <Col className="justify-content-around">
+                <h1>{Strings.PLAYBOOK_DISCOVERY}</h1>
+                <h2 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_SUBTITLE}</h2>
+                <br></br>
+                <h3>{Strings.PLAYBOOK_DISCOVERY_GOAL}</h3>
+                <p>{Strings.PLAYBOOK_DISCOVERY_GOAL_LEAD}</p>
+                <ul>
+                    <li><strong>{Strings.PLAYBOOK_DISCOVERY_PILLAR_SEQUENCING.label}:</strong> {Strings.PLAYBOOK_DISCOVERY_PILLAR_SEQUENCING.text}</li>
+                    <li><strong>{Strings.PLAYBOOK_DISCOVERY_PILLAR_MILESTONES.label}:</strong> {Strings.PLAYBOOK_DISCOVERY_PILLAR_MILESTONES.text}</li>
+                    <li><strong>{Strings.PLAYBOOK_DISCOVERY_PILLAR_DECOMPOSITION.label}:</strong> {Strings.PLAYBOOK_DISCOVERY_PILLAR_DECOMPOSITION.text}</li>
+                    <li><strong>{Strings.PLAYBOOK_DISCOVERY_PILLAR_READINESS.label}:</strong> {Strings.PLAYBOOK_DISCOVERY_PILLAR_READINESS.text}</li>
+                </ul>
+                <Image src={imgCollab} fluid className="mb-4" />
+                <h3>{Strings.PLAYBOOK_DISCOVERY_OUTCOME}</h3>
+                <Row xs={1} md={2} className="g-4 mt-2">
+                    <Col>
+                        <Card bg="light" className="h-100">
+                            <Card.Body>
+                                <Card.Title>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_TITLE}</Card.Title>
+                                <Card.Text>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_TEXT}</Card.Text>
+                            </Card.Body>
+                        </Card>
+                    </Col>
+                    <Col>
+                        <Card bg="light" className="h-100">
+                            <Card.Body>
+                                <Card.Title>{Strings.PLAYBOOK_DISCOVERY_DESIGN_TITLE}</Card.Title>
+                                <Card.Text>{Strings.PLAYBOOK_DISCOVERY_DESIGN_TEXT}</Card.Text>
+                            </Card.Body>
+                        </Card>
+                    </Col>
+                    <Col>
+                        <Card bg="light" className="h-100">
+                            <Card.Body>
+                                <Card.Title>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_TITLE}</Card.Title>
+                                <Card.Text>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_TEXT}</Card.Text>
+                            </Card.Body>
+                        </Card>
+                    </Col>
+                    <Col>
+                        <Card bg="light" className="h-100">
+                            <Card.Body>
+                                <Card.Title>{Strings.PLAYBOOK_DISCOVERY_ACCEPTANCE_TITLE}</Card.Title>
+                                <Card.Text>{Strings.PLAYBOOK_DISCOVERY_ACCEPTANCE_TEXT}</Card.Text>
+                            </Card.Body>
+                        </Card>
+                    </Col>
+                </Row>
+                <Accordion className="mt-4">
+                    <Accordion.Item eventKey="0">
+                        <Accordion.Header>{Strings.PLAYBOOK_DISCOVERY_ACCORDION_TITLE}</Accordion.Header>
+                        <Accordion.Body>
+                            <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_PRODUCT}</h4>
+                            <ul>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_GOAL}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_OKRS}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_EXPERIMENT}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_ANALYTICS}</li>
+                            </ul>
+                            {renderWhyAlert(Strings.PLAYBOOK_DISCOVERY_PRODUCT_WHY)}
+                            <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_DESIGN}</h4>
+                            <ul>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_DESIGN_UI}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_DESIGN_UX}</li>
+                            </ul>
+                            {renderWhyAlert(Strings.PLAYBOOK_DISCOVERY_DESIGN_WHY)}
+                            <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_ENGINEERING}</h4>
+                            <ul>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_API}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_DIAGRAM}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_SUGGESTED}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_TWO_PAGER}</li>
+                            </ul>
+                            {renderWhyAlert(Strings.PLAYBOOK_DISCOVERY_ENGINEERING_WHY)}
+                            <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_MANAGER}</h4>
+                            <ul>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_GANTT}</li>
+                                <li>{Strings.PLAYBOOK_DISCOVERY_TICKET}</li>
+                            </ul>
+                            {renderWhyAlert(Strings.PLAYBOOK_DISCOVERY_MANAGER_WHY)}
+                        </Accordion.Body>
+                    </Accordion.Item>
+                </Accordion>
+            </Col>
+        </Row>
+        <h2 className="display-2" id="languages">{Strings.LANGUAGES_TITLE}</h2>
+        <Row className="mt-4 mb-4 g-4">
+          <Col xs={12} md={6}>
+            <h2 className="text-muted mb-3">{Strings.LANGUAGES_COMPUTER}</h2>
+            <h3>{Strings.LANGUAGES_KOTLIN}</h3>
+            <h4>{Strings.LANGUAGES_JAVA}</h4>
+            <h5>{Strings.LANGUAGES_DART}</h5>
+            <h6>{Strings.LANGUAGES_JAVASCRIPT}</h6>
+          </Col>
+          <Col xs={12} md={6}>
+            <h2 className="text-muted mb-3">{Strings.LANGUAGES_HUMAN}</h2>
+            <h3>{Strings.LANGUAGES_ENGLISH}</h3>
+            <h4>{Strings.LANGUAGES_FRENCH}</h4>
+            <h5>{Strings.LANGUAGES_JAPANESE}</h5>
+          </Col>
+        </Row>
+        <Row className="mb-5">
+          <Col>
+            <h4 className="text-muted mb-3">{Strings.TOOLS_TITLE}</h4>
             {Strings.TOOLS.map((tool) => (
               <p key={tool.label}><strong>{tool.label}:</strong> {tool.text}</p>
             ))}
-            <br></br>
-            <h1 className="text-muted">{Strings.LANGUAGES_HUMAN}</h1>
-            <h1>{Strings.LANGUAGES_ENGLISH}</h1>
-            <h2>{Strings.LANGUAGES_FRENCH}</h2>
-            <h3>{Strings.LANGUAGES_JAPANESE}</h3>
           </Col>
         </Row>
         <h2 className="display-2" id="thanks">{Strings.THANKS}</h2>

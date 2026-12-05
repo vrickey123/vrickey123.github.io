@@ -12,12 +12,12 @@ const TopNavBar = (props) => (
           <NavLink href="#wsj">{Strings.WSJ}</NavLink>
           <NavLink href="#opensource">{Strings.OPEN_SOURCE}</NavLink>
           <NavDropdown title={Strings.PLAYBOOKS_TITLE} id="playbooks-nav-dropdown">
-            <NavDropdown.Item href="#playbook">{Strings.PLAYBOOK_TRADITIONAL_NAV}</NavDropdown.Item>
             <NavDropdown.Item href="#playbook-mobile">{Strings.PLAYBOOK_MOBILE_NAV}</NavDropdown.Item>
             <NavDropdown.Item href="#playbook-ai">{Strings.PLAYBOOK_AI_NAV}</NavDropdown.Item>
+            <NavDropdown.Item href="#playbook">{Strings.PLAYBOOK_TRADITIONAL_NAV}</NavDropdown.Item>
           </NavDropdown>
           <NavLink href="#languages">{Strings.LANGUAGES_TITLE}</NavLink>
-          <NavLink href={props.resumeUrl}>{Strings.RESUME}</NavLink>
+          <NavLink href={props.resumeUrl} target="_blank" rel="noopener noreferrer">{Strings.RESUME}</NavLink>
         </Nav>
       </Navbar.Collapse>
     </Container>

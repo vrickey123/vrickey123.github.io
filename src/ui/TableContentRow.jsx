@@ -18,7 +18,7 @@ function TableContentRow(props) {
             <Col>
                 <h1>{props.title}</h1>
                 <h2 className="text-muted">{props.subtitle}</h2>
-                <p className="lead"><a href={props.summary[0].getLink()}>{props.summary[0].getAnchor()}</a>{props.summary[0].getText()}</p>
+                <p className="lead"><a href={props.summary[0].getLink()} target="_blank" rel="noopener noreferrer">{props.summary[0].getAnchor()}</a>{props.summary[0].getText()}</p>
                 {props.summary.slice(1).filter(Boolean).map((text, index) => (
                     <p key={index}>{text}</p>
                 ))}
