@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     NAME : "Vince Rickey",
     LANDING_SUBTITLE : "Software Engineer with 10+ years of experience in Android & Mobile Engineering. Currently @WSJ",
     ABOUT_TITLE : "About",
