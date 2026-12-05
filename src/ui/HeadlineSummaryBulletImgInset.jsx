@@ -17,8 +17,8 @@ function HeadlineSummaryBulletImgInset(props) {
                 </li>
             ))}
         </ul>
-        <Image fluid src={props.img} />
-        <h6><a href={props.sourceLink}>{props.source}</a></h6>
+        {props.img && <Image fluid src={props.img} />}
+        {props.source && <h6><a href={props.sourceLink}>{props.source}</a></h6>}
         <br></br>
         <br></br>
     </div>

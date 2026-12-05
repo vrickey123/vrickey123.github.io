@@ -24,6 +24,7 @@ import imgPyramid from './assets/img-test-pyramid.png';
 import imgPyramid5 from './assets/img-android-5-layer-test-pyramid-markup.png';
 import imgThreeEnv from './assets/img-three-env.png';
 import imgMultiApp from './assets/img-multimodule-app.png';
+import imgCleanArch from './assets/img-bobkt-6-layer-clean-architecture.png';
 import imgTrunkScale from './assets/img-trunk-scale.png';
 import imgApi from './assets/img-api.png';
 import imgFigma from './assets/img-figma.svg.png';
@@ -32,6 +33,10 @@ import imgCollab from './assets/img-discovery-collaboration.png';
 import imgAnalytics from './assets/img-google-analytics.svg.png';
 import imgPlatform from './assets/panel-wsj-2026-01.png';
 import imgMountains from './assets/img-mountains.jpg';
+import imgThreeHorsemen from './assets/img-three-horsemen-ai-productivity-bobkt-style.jpg';
+import imgBobktLogo from './assets/img-bobkt-compose-agent-skills-logo.jpg';
+import imgAgenticWorkflow from './assets/img-algomonster-multi-agent-orchestration-graph.png';
+import imgFactoryArms from './assets/img-factory-arms-gears-playbook-bobkt-style.jpg';
 
 function App() {
   return (
@@ -47,15 +52,10 @@ function App() {
         <Row className="mt-5 mb-5">
           <Col className="justify-content-around">
             <p className="lead">{Strings.ABOUT_DESCRIPTION}</p>
-            <h5>{Strings.ABOUT_INDUSTRY_ITEM}</h5>
-            <ul>
-                <li>{Strings.ABOUT_INDUSTRY_SUBITEM_SCALE}</li>
-                <li>{Strings.ABOUT_INDUSTRY_SUBITEM_TEST}</li>
-                <li>{Strings.ABOUT_INDUSTRY_SUBITEM_ACCESS}</li>
-                <li>{Strings.ABOUT_INDUSTRY_SUBITEM_PERFORMANCE}</li>
-            </ul>
-            <h5>{Strings.ABOUT_INDUSTRY_ITEM_KOTLIN_COMPOSE}</h5>
-            <h5>{Strings.ABOUT_INDUSTRY_ITEM_DIRECTION}</h5>
+            <p>{Strings.ABOUT_DESCRIPTION_P1}</p>
+            <p>{Strings.ABOUT_DESCRIPTION_P2}</p>
+            <p>{Strings.ABOUT_DESCRIPTION_P3}</p>
+            <p>{Strings.ABOUT_DESCRIPTION_P4}</p>
           </Col>
         </Row>
         <h2 className="display-2" id="wsj">{Strings.WSJ}</h2>
@@ -65,9 +65,7 @@ function App() {
               title={Strings.KEY_RESULTS_TITLE}
               subtitle={Strings.KEY_RESULTS_SUBTITLE}
               summary={[
-                new StretchedLinkedData(Strings.URL_PLAY_WSJ, Strings.KEY_RESULT_PLAY_ANCHOR, Strings.KEY_RESULT_PLAY_TEXT),
-                Strings.KEY_RESULT_APP_PLATFORM,
-                Strings.KEY_RESULT_TEAM
+                new StretchedLinkedData(Strings.URL_PLAY_WSJ, Strings.KEY_RESULT_PLAY_ANCHOR, Strings.KEY_RESULT_PLAY_TEXT)
               ]}
               tableContent={new TableContent()} />
             <h1>{Strings.ROLES_TITLE}</h1>
@@ -76,23 +74,35 @@ function App() {
             <RoleItem
                 title={Strings.ROLES_STAFF}
                 date={Strings.ROLES_STAFF_DATE}
-                summaryOne={Strings.ROLES_STAFF_TECH_LEAD}
-                summaryTwo={Strings.ROLES_STAFF_APP_PLATFORM}
-                summaryThree={Strings.ROLES_STAFF_WEBSHOP}
-                summaryFour={Strings.ROLES_STAFF_CICD} />
+                summaries={[
+                    Strings.ROLES_STAFF_TECH_LEAD,
+                    Strings.ROLES_STAFF_APP_PLATFORM,
+                    Strings.ROLES_STAFF_WEBSHOP,
+                    Strings.ROLES_STAFF_MODERNIZATION,
+                    Strings.ROLES_STAFF_CICD,
+                    Strings.ROLES_STAFF_RELEASES,
+                    Strings.ROLES_STAFF_MENTORSHIP
+                ]} />
             <RoleItem
                 title={Strings.ROLES_LEAD}
                 date={Strings.ROLES_LEAD_DATE}
-                summaryOne={Strings.ROLES_LEAD_MULTIPLATFORM} />
+                summaries={[
+                    Strings.ROLES_LEAD_API,
+                    Strings.ROLES_LEAD_MULTIPLATFORM
+                ]} />
             <RoleItem
                 title={Strings.ROLES_SENIOR}
                 date={Strings.ROLES_SENIOR_DATE}
-                summaryOne={Strings.ROLES_SENIOR_EXPERIMENTAL}
-                summaryTwo={Strings.ROLES_SENIOR_LOGIN_SUB} />
+                summaries={[
+                    Strings.ROLES_SENIOR_EXPERIMENTAL,
+                    Strings.ROLES_SENIOR_LOGIN_SUB
+                ]} />
             <RoleItem
                 title={Strings.ROLES_SOFTWARE}
                 date={Strings.ROLES_SOFTWARE_DATE}
-                summaryOne={Strings.ROLES_SOFTWARE_REDESIGN} />
+                summaries={[
+                    Strings.ROLES_SOFTWARE_REDESIGN
+                ]} />
             <Divider
               height={Dimens.DIVIDER_HEIGHT} />
             <LeftAlignedImageContentRow
@@ -143,11 +153,27 @@ function App() {
         <Row xs={1} md={3} className="g-4 mt-4 mb-5">
           <Col>
             <OpenSourceCard
+              header={Strings.BOBKT_SKILLS_HEADER}
+              title={Strings.BOBKT_SKILLS_TITLE}
+              summary={Strings.BOBKT_SKILLS_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_BOBKT_SKILLS} />
+          </Col>
+          <Col>
+            <OpenSourceCard
+              header={Strings.ANDROID_KOTLIN}
+              title={Strings.BOBKT_WEATHER_TITLE}
+              summary={Strings.BOBKT_WEATHER_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_BOBKT_WEATHER} />
+          </Col>
+          <Col>
+            <OpenSourceCard
               header={Strings.ANDROID_KOTLIN}
               title={Strings.MET_TITLE}
               summary={Strings.MET_SUMMARY}
               gitHubUrl={Strings.URL_GITHUB_MET} />
           </Col>
+        </Row>
+        <Row xs={1} md={3} className="g-4 mb-5">
           <Col>
             <OpenSourceCard
               header={Strings.ANDROID_KOTLIN}
@@ -162,8 +188,6 @@ function App() {
               summary={Strings.RESUME_SUMMARY}
               gitHubUrl={Strings.URL_GITHUB_RESUME} />
           </Col>
-        </Row>
-        <Row xs={1} md={3} className="g-4 mb-5">
           <Col>
             <OpenSourceCard
               header={Strings.ANDROID_KOTLIN}
@@ -172,6 +196,8 @@ function App() {
               gitHubUrl={Strings.URL_GITHUB_LFWK}
               playStoreUrl={Strings.URL_PLAY_LFWK} />
           </Col>
+        </Row>
+        <Row xs={1} md={3} className="g-4 mb-5">
           <Col>
             <OpenSourceCard
               header={Strings.ANDROID_JAVA}
@@ -247,7 +273,13 @@ function App() {
                     <li>{Strings.PLAYBOOK_DISCOVERY_TICKET}</li>
                 </ul>
                 <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_MANAGER_WHY}</Alert>
-                <br></br>
+            </Col>
+        </Row>
+        <h2 className="display-2" id="playbook-mobile">{Strings.PLAYBOOK_MOBILE_TITLE}</h2>
+        <h4 className="display-4 text-muted">{Strings.PLAYBOOK_MOBILE_SUBTITLE}</h4>
+        <p className="lead">{Strings.PLAYBOOK_MOBILE_LEAD}</p>
+        <Row className="mt-5 mb-5">
+            <Col className="justify-content-around">
                 <h1>{Strings.PLAYBOOK_MULTIMODULE}</h1>
                 <h2 className="text-muted">{Strings.PLAYBOOK_MULTIMODULE_SUBTITLE}</h2>
                 <br></br>
@@ -260,8 +292,25 @@ function App() {
                         Strings.PLAYBOOK_MULTIMODULE_SWAP,
                         Strings.PLAYBOOK_MULTIMODULE_BUILD_TIMES,
                         Strings.PLAYBOOK_MULTIMODULE_DISTRIBUTION
+                    ]} />
+                <LeftAlignedImageContentRow
+                    title={Strings.PLAYBOOK_UNIDIRECTIONAL_TITLE}
+                    subtitle={Strings.PLAYBOOK_UNIDIRECTIONAL_SUBTITLE}
+                    summary={[
+                        Strings.PLAYBOOK_UNIDIRECTIONAL_KNOWN_FOR,
+                        Strings.PLAYBOOK_UNIDIRECTIONAL_PROS,
+                        Strings.PLAYBOOK_UNIDIRECTIONAL_TRADEOFFS
                     ]}
                     img={imgMultiApp} />
+                <RightAlignedImageContentRow
+                    title={Strings.PLAYBOOK_CLEAN_TITLE}
+                    subtitle={Strings.PLAYBOOK_CLEAN_SUBTITLE}
+                    summary={[
+                        Strings.PLAYBOOK_CLEAN_KNOWN_FOR,
+                        Strings.PLAYBOOK_CLEAN_PROS,
+                        Strings.PLAYBOOK_CLEAN_TRADEOFFS
+                    ]}
+                    img={imgCleanArch} />
                 <h1>{Strings.PLAYBOOK_CI}</h1>
                 <h2 className="text-muted">{Strings.PLAYBOOK_CI_SUBTITLE}</h2>
                 <br></br>
@@ -314,6 +363,54 @@ function App() {
                     sourceLink={Strings.URL_ANDROID_TESTING_STRATEGY} />    
             </Col>
         </Row>
+        <h2 className="display-2" id="playbook-ai">{Strings.PLAYBOOK_AI_TITLE}</h2>
+        <h4 className="display-4 text-muted">{Strings.PLAYBOOK_AI_SUBTITLE}</h4>
+        <p className="lead">{Strings.PLAYBOOK_AI_LEAD}</p>
+        <Row className="mt-5 mb-5">
+            <Col className="justify-content-around">
+                <LeftAlignedImageContentRow
+                    title={Strings.PLAYBOOK_AI_HORSEMEN_TITLE}
+                    subtitle={Strings.PLAYBOOK_AI_HORSEMEN_SUBTITLE}
+                    summary={[
+                        Strings.PLAYBOOK_AI_HORSEMEN_DRIFT,
+                        Strings.PLAYBOOK_AI_HORSEMEN_SPRAWL,
+                        Strings.PLAYBOOK_AI_HORSEMEN_TOKEN,
+                        Strings.PLAYBOOK_AI_HORSEMEN_SCALE
+                    ]}
+                    img={imgThreeHorsemen} />
+                <RightAlignedImageContentRow
+                    title={Strings.PLAYBOOK_AI_BOBKT_TITLE}
+                    subtitle={Strings.PLAYBOOK_AI_BOBKT_SUBTITLE}
+                    summary={[
+                        <>
+                            {Strings.PLAYBOOK_AI_BOBKT_INTRO_1}
+                            <a href={Strings.URL_GITHUB_BOBKT_SKILLS}>{Strings.BOBKT_SKILLS_TITLE}</a>
+                            {Strings.PLAYBOOK_AI_BOBKT_INTRO_2}
+                            <a href={Strings.URL_AGENT_SKILLS}>{Strings.PLAYBOOK_AI_BOBKT_SPEC_ANCHOR}</a>
+                            {Strings.PLAYBOOK_AI_BOBKT_INTRO_3}
+                        </>,
+                        Strings.PLAYBOOK_AI_BOBKT_GOAL,
+                        Strings.PLAYBOOK_AI_BOBKT_NAME
+                    ]}
+                    img={imgBobktLogo} />
+                <LeftAlignedImageContentRow
+                    title={Strings.PLAYBOOK_AI_AGENTIC_TITLE}
+                    subtitle={Strings.PLAYBOOK_AI_AGENTIC_SUBTITLE}
+                    summary={[
+                        Strings.PLAYBOOK_AI_AGENTIC_PARSIMONY,
+                        Strings.PLAYBOOK_AI_AGENTIC_ORCHESTRATION,
+                        Strings.PLAYBOOK_AI_AGENTIC_PRINCIPLES,
+                        Strings.PLAYBOOK_AI_AGENTIC_EVALUATION
+                    ]}
+                    img={imgAgenticWorkflow}
+                    caption={Strings.PLAYBOOK_AI_AGENTIC_CAPTION} />
+                <RightAlignedImageContentRow
+                    title={Strings.PLAYBOOK_AI_LIFECYCLE_TITLE}
+                    subtitle={Strings.PLAYBOOK_AI_LIFECYCLE_SUBTITLE}
+                    summary={Strings.PLAYBOOK_AI_LIFECYCLE_SUMMARY}
+                    img={imgFactoryArms} />
+            </Col>
+        </Row>
         <h2 className="display-2" id="languages">{Strings.LANGUAGES_TITLE}</h2>
         <Row className="mt-5 mb-5">
           <Col className="justify-content-around">
@@ -323,7 +420,9 @@ function App() {
             <h3>{Strings.LANGUAGES_DART}</h3>
             <h4>{Strings.LANGUAGES_JAVASCRIPT}</h4>
             <h5>{Strings.TOOLS_TITLE}</h5>
-            <p>{Strings.TOOLS}</p>
+            {Strings.TOOLS.map((tool) => (
+              <p key={tool.label}><strong>{tool.label}:</strong> {tool.text}</p>
+            ))}
             <br></br>
             <h1 className="text-muted">{Strings.LANGUAGES_HUMAN}</h1>
             <h1>{Strings.LANGUAGES_ENGLISH}</h1>
@@ -331,7 +430,7 @@ function App() {
             <h3>{Strings.LANGUAGES_JAPANESE}</h3>
           </Col>
         </Row>
-        <h2 className="display-2" id="languages">{Strings.THANKS}</h2>
+        <h2 className="display-2" id="thanks">{Strings.THANKS}</h2>
         <Row>
             <Col className="justify-content-around">
             <LeftAlignedImageContentRow
