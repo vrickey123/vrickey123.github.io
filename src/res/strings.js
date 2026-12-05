@@ -96,7 +96,7 @@ export default {
     ],
     BOBKT_SKILLS_HEADER : "AI Agent Skills | Kotlin, Python, Markdown",
     BOBKT_SKILLS_TITLE : "bobkt-compose-agent-skills",
-    BOBKT_SKILLS_SUMMARY : "Clean Architecture Kotlin Compose agent skills for Android and multiplatform apps. Cuts LLM cost by ~77.5%, context tokens by ~75%, and Gradle build iterations by ~80% in the AI-generated bobkt-weather sample app. (2026 Portfolio Project)",
+    BOBKT_SKILLS_SUMMARY : "Clean Architecture Kotlin Compose agent skills for Android and multiplatform apps. Cuts LLM cost by ~77.5%, tokens by ~75%, and builds by ~80% in the AI-generated bobkt-weather sample app. (2026 Portfolio Project)",
     COMPOSE_TITLE : "Server-Driven UI Jetpack Compose Cards",
     COMPOSE_SUMMARY : "A Jetpack Compose card system with JSON-driven card layouts and text styles. (2020 Portfolio Project)",
     MET_TITLE : "The Met Impressionist Showcase",

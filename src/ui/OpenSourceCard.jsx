@@ -5,6 +5,19 @@ function OpenSourceCard(props) {
         <Card bg="light" className="h-100">
             <Card.Header className="text-muted">{props.header}</Card.Header>
             <Card.Body className="d-flex flex-column">
+                <div
+                    className="w-100 mx-auto mb-3 rounded overflow-hidden border bg-body-secondary d-flex align-items-center justify-content-center text-muted"
+                    style={{ maxWidth: '200px', aspectRatio: '9 / 16' }}>
+                    {props.img ? (
+                        <img
+                            src={props.img}
+                            alt={props.title}
+                            className="w-100 h-100 object-fit-cover"
+                            style={{ objectPosition: 'top' }} />
+                    ) : (
+                        <small>9:16 Preview</small>
+                    )}
+                </div>
                 <Card.Title>{props.title}</Card.Title>
                 <Card.Text>{props.summary}</Card.Text>
                 <div className="mt-auto d-grid gap-2">

@@ -31,6 +31,9 @@ import imgThreeHorsemen from './assets/panel-three-horsemen-ai-productivity-bobk
 import imgBobktLogo from './assets/panel-bobkt-compose-agent-skills-logo.jpg';
 import imgAgenticWorkflow from './assets/img-algomonster-multi-agent-orchestration-graph.png';
 import imgFactoryArms from './assets/img-factory-arms-gears-playbook-bobkt-style.jpg';
+import imgMetShowcase from './assets/img-the-met-impressionist-showcase-list.png';
+import imgBobktLogo916 from './assets/img-bobkt-compose-agent-skills-logo-9-16.jpg';
+import imgComposeCards from './assets/img-jetpack-compose-cards.png';
 
 const renderWhyAlert = (why) => (
   <Alert variant="info">
@@ -144,6 +147,7 @@ function App() {
               header={Strings.BOBKT_SKILLS_HEADER}
               title={Strings.BOBKT_SKILLS_TITLE}
               summary={Strings.BOBKT_SKILLS_SUMMARY}
+              img={imgBobktLogo916}
               gitHubUrl={Strings.URL_GITHUB_BOBKT_SKILLS}
               sampleAppUrl={Strings.URL_GITHUB_BOBKT_WEATHER} />
           </Col>
@@ -152,6 +156,7 @@ function App() {
               header={Strings.ANDROID_KOTLIN}
               title={Strings.MET_TITLE}
               summary={Strings.MET_SUMMARY}
+              img={imgMetShowcase}
               gitHubUrl={Strings.URL_GITHUB_MET} />
           </Col>
           <Col>
@@ -159,6 +164,7 @@ function App() {
               header={Strings.ANDROID_KOTLIN}
               title={Strings.COMPOSE_TITLE}
               summary={Strings.COMPOSE_SUMMARY}
+              img={imgComposeCards}
               gitHubUrl={Strings.URL_GITHUB_COMPOSE} />
           </Col>
         </Row>
