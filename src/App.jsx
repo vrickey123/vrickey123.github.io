@@ -1,7 +1,7 @@
 import './App.css';
 import Strings from './res/strings';
 import Dimens from './res/dimens';
-import { Accordion, Alert, Card, Container, Image, Row, Col } from 'react-bootstrap';
+import { Accordion, Alert, Card, Container, Image, Row, Col, Table } from 'react-bootstrap';
 import StretchedLinkedData from './data/StretchedLinkData';
 import TableContent from './data/TableContent';
 import TopNavBar from './ui/TopNavBar';
@@ -273,7 +273,35 @@ function App() {
                         </>,
                         Strings.PLAYBOOK_AI_BOBKT_GOAL
                     ]}
-                    img={imgBobktLogo} />
+                    img={imgBobktLogo}>
+                    <p className="mb-2">
+                        <strong>
+                            {Strings.PLAYBOOK_AI_BOBKT_BENCHMARK_TITLE} (
+                            <a href={Strings.URL_GITHUB_BOBKT_WEATHER_METRICS} target="_blank" rel="noopener noreferrer">
+                                {Strings.PLAYBOOK_AI_BOBKT_BENCHMARK_ANCHOR}
+                            </a>
+                            ):
+                        </strong>
+                    </p>
+                    <Table striped bordered hover size="sm" responsive>
+                        <thead>
+                            <tr>
+                                {Strings.PLAYBOOK_AI_BOBKT_BENCHMARK_HEADERS.map((header) => (
+                                    <th key={header}>{header}</th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {Strings.PLAYBOOK_AI_BOBKT_BENCHMARK_ROWS.map((row) => (
+                                <tr key={row.metric}>
+                                    <td>{row.metric}</td>
+                                    <td>{row.measured}</td>
+                                    <td>{row.impact}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </RightAlignedImageContentRow>
                 <LeftAlignedImageContentRow
                     title={Strings.PLAYBOOK_AI_AGENTIC_TITLE}
                     subtitle={Strings.PLAYBOOK_AI_AGENTIC_SUBTITLE}

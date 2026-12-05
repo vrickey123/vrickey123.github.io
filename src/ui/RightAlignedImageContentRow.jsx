@@ -31,6 +31,7 @@ const RightAlignedImageContentRow = (props) => (
                 ? props.summary.map((paragraph, index) => <p key={index}>{renderItem(paragraph)}</p>)
                 : props.summary && <p>{props.summary}</p>}
             {props.summaryBullets && renderBullets(props.summaryBullets)}
+            {props.children}
         </Col>
         <Col xs={12} md={6} className="mt-5 mt-md-0">
             <Image fluid src={props.img} />
