@@ -13,6 +13,7 @@ This project is built with [Vite](https://vite.dev/) and [React-Bootstrap](https
 - `npm run build`
 
 ### Publish
+- Update version in `package.json`
 - Checkout `master`
 - `npm run deploy`
 
