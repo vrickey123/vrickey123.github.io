@@ -1,7 +1,7 @@
 import './App.css';
 import Strings from './res/strings';
 import Dimens from './res/dimens';
-import { Alert, Container, Image, Row, Col, CardDeck } from 'react-bootstrap';
+import { Alert, Container, Image, Row, Col } from 'react-bootstrap';
 import StretchedLinkedData from './data/StretchedLinkData';
 import TableContent from './data/TableContent';
 import TopNavBar from './ui/TopNavBar';
@@ -14,7 +14,6 @@ import Divider from './ui/Divider';
 import RightAlignedTableContentRow from './ui/TableContentRow';
 import RoleItem from './ui/RoleItem';
 import HeadlineSummaryBulletImgInset from './ui/HeadlineSummaryBulletImgInset';
-import TripleImgCaptionInset from './ui/TripleImgCaptionInset';
 import FourImgCaptionInset from './ui/FourImgCaptionInset';
 import imgMvi from './assets/panel-mvi.png';
 import imgWebshop from './assets/panel-wsj-2026-01-webshop-v1.png';
@@ -44,10 +43,10 @@ function App() {
             <LandingPage title={Strings.NAME} summary={Strings.LANDING_SUBTITLE} />
           </Col>
         </Row>
-        <h2 class="display-2" id="about">{Strings.ABOUT_TITLE}</h2>
+        <h2 className="display-2" id="about">{Strings.ABOUT_TITLE}</h2>
         <Row className="mt-5 mb-5">
           <Col className="justify-content-around">
-            <p class="lead">{Strings.ABOUT_DESCRIPTION}</p>
+            <p className="lead">{Strings.ABOUT_DESCRIPTION}</p>
             <h5>{Strings.ABOUT_INDUSTRY_ITEM}</h5>
             <ul>
                 <li>{Strings.ABOUT_INDUSTRY_SUBITEM_SCALE}</li>
@@ -59,7 +58,7 @@ function App() {
             <h5>{Strings.ABOUT_INDUSTRY_ITEM_DIRECTION}</h5>
           </Col>
         </Row>
-        <h2 class="display-2" id="wsj">{Strings.WSJ}</h2>
+        <h2 className="display-2" id="wsj">{Strings.WSJ}</h2>
         <Row>
           <Col className="justify-content-around">
             <RightAlignedTableContentRow
@@ -140,49 +139,61 @@ function App() {
               height={Dimens.DIVIDER_HEIGHT} />
           </Col>
         </Row>
-        <h2 class="display-2" id="opensource">{Strings.OPEN_SOURCE}</h2>
-        <CardDeck>
-          <OpenSourceCard
-            header={Strings.ANDROID_KOTLIN}
-            title={Strings.MET_TITLE}
-            summary={Strings.MET_SUMMARY}
-            gitHubUrl={Strings.URL_GITHUB_MET} />
-          <OpenSourceCard
-            header={Strings.ANDROID_KOTLIN}
-            title={Strings.COMPOSE_TITLE}
-            summary={Strings.COMPOSE_SUMMARY}
-            gitHubUrl={Strings.URL_GITHUB_COMPOSE} />
-          <OpenSourceCard
-            header={Strings.WEB}
-            title={Strings.RESUME_TITLE}
-            summary={Strings.RESUME_SUMMARY}
-            gitHubUrl={Strings.URL_GITHUB_RESUME} />
-        </CardDeck>
-        <CardDeck>
-          <OpenSourceCard
-            header={Strings.ANDROID_KOTLIN}
-            title={Strings.LFWK_NAME}
-            summary={Strings.LFWK_SUMMARY}
-            gitHubUrl={Strings.URL_GITHUB_LFWK}
-            playStoreUrl={Strings.URL_PLAY_LFWK} />
-          <OpenSourceCard
-            header={Strings.ANDROID_JAVA}
-            title={Strings.ADAPTER_TITLE}
-            summary={Strings.ADAPTER_SUMMARY}
-            gitHubUrl={Strings.URL_GITHUB_ADAPTER} />
-          <OpenSourceCard
-            header={Strings.ANDROID_JAVA}
-            title={Strings.TWITTER_TITLE}
-            summary={Strings.TWITTER_SUMMARY}
-            gitHubUrl={Strings.URL_GITHUB_TWITTER} />
-        </CardDeck>
-        <h2 class="display-2" id="playbook">{Strings.PLAYBOOK_TITLE}</h2>
-        <h4 class="display-4 text-muted" >{Strings.PLAYBOOK_SUBTITLE}</h4>
-        <p class="lead">{Strings.PLAYBOOK_LEAD}</p>
+        <h2 className="display-2" id="opensource">{Strings.OPEN_SOURCE}</h2>
+        <Row xs={1} md={3} className="g-4 mt-4 mb-5">
+          <Col>
+            <OpenSourceCard
+              header={Strings.ANDROID_KOTLIN}
+              title={Strings.MET_TITLE}
+              summary={Strings.MET_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_MET} />
+          </Col>
+          <Col>
+            <OpenSourceCard
+              header={Strings.ANDROID_KOTLIN}
+              title={Strings.COMPOSE_TITLE}
+              summary={Strings.COMPOSE_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_COMPOSE} />
+          </Col>
+          <Col>
+            <OpenSourceCard
+              header={Strings.WEB}
+              title={Strings.RESUME_TITLE}
+              summary={Strings.RESUME_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_RESUME} />
+          </Col>
+        </Row>
+        <Row xs={1} md={3} className="g-4 mb-5">
+          <Col>
+            <OpenSourceCard
+              header={Strings.ANDROID_KOTLIN}
+              title={Strings.LFWK_NAME}
+              summary={Strings.LFWK_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_LFWK}
+              playStoreUrl={Strings.URL_PLAY_LFWK} />
+          </Col>
+          <Col>
+            <OpenSourceCard
+              header={Strings.ANDROID_JAVA}
+              title={Strings.ADAPTER_TITLE}
+              summary={Strings.ADAPTER_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_ADAPTER} />
+          </Col>
+          <Col>
+            <OpenSourceCard
+              header={Strings.ANDROID_JAVA}
+              title={Strings.TWITTER_TITLE}
+              summary={Strings.TWITTER_SUMMARY}
+              gitHubUrl={Strings.URL_GITHUB_TWITTER} />
+          </Col>
+        </Row>
+        <h2 className="display-2" id="playbook">{Strings.PLAYBOOK_TITLE}</h2>
+        <h4 className="display-4 text-muted" >{Strings.PLAYBOOK_SUBTITLE}</h4>
+        <p className="lead">{Strings.PLAYBOOK_LEAD}</p>
         <Row className="mt-5 mb-5">
             <Col className="justify-content-around">
                 <h1 >{Strings.PLAYBOOK_DISCOVERY}</h1>
-                <h2 class="text-muted">{Strings.PLAYBOOK_DISCOVERY_SUBTITLE}</h2>
+                <h2 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_SUBTITLE}</h2>
                 <br></br>
                 <FourImgCaptionInset
                     imgOneSrc={imgFigma}
@@ -209,20 +220,20 @@ function App() {
                 </ol>
                 <Image src={imgCollab} fluid />
                 <h3>{Strings.PLAYBOOK_DISCOVERY_OUTCOME}</h3>
-                <h4 class="text-muted">{Strings.PLAYBOOK_DISCOVERY_PRODUCT}</h4>
+                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_PRODUCT}</h4>
                 <ul>
                     <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_GOAL}</li>
                     <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_EXPERIMENT}</li>
                     <li>{Strings.PLAYBOOK_DISCOVERY_PRODUCT_ANALYTICS}</li>
                 </ul>
                 <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_PRODUCT_WHY}</Alert>
-                <h4 class="text-muted">{Strings.PLAYBOOK_DISCOVERY_DESIGN}</h4>
+                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_DESIGN}</h4>
                 <ul>
                     <li>{Strings.PLAYBOOK_DISCOVERY_DESIGN_UI}</li>
                     <li>{Strings.PLAYBOOK_DISCOVERY_DESIGN_UX}</li>
                 </ul>
                 <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_DESIGN_WHY}</Alert>
-                <h4 class="text-muted">{Strings.PLAYBOOK_DISCOVERY_ENGINEERING}</h4>
+                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_ENGINEERING}</h4>
                 <ul>
                     <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_API}</li>
                     <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_DIAGRAM}</li>
@@ -230,7 +241,7 @@ function App() {
                     <li>{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_TWO_PAGER}</li>
                 </ul>
                  <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_ENGINEERING_WHY}</Alert>
-                <h4 class="text-muted">{Strings.PLAYBOOK_DISCOVERY_MANAGER}</h4>
+                <h4 className="text-muted">{Strings.PLAYBOOK_DISCOVERY_MANAGER}</h4>
                 <ul>
                     <li>{Strings.PLAYBOOK_DISCOVERY_GANTT}</li>
                     <li>{Strings.PLAYBOOK_DISCOVERY_TICKET}</li>
@@ -238,7 +249,7 @@ function App() {
                 <Alert variant="info">{Strings.PLAYBOOK_DISCOVERY_MANAGER_WHY}</Alert>
                 <br></br>
                 <h1>{Strings.PLAYBOOK_MULTIMODULE}</h1>
-                <h2 class="text-muted">{Strings.PLAYBOOK_MULTIMODULE_SUBTITLE}</h2>
+                <h2 className="text-muted">{Strings.PLAYBOOK_MULTIMODULE_SUBTITLE}</h2>
                 <br></br>
                 <HeadlineSummaryBulletImgInset
                     summary={Strings.PLAYBOOK_MULTIMODULE_SUMMARY}
@@ -252,7 +263,7 @@ function App() {
                     ]}
                     img={imgMultiApp} />
                 <h1>{Strings.PLAYBOOK_CI}</h1>
-                <h2 class="text-muted">{Strings.PLAYBOOK_CI_SUBTITLE}</h2>
+                <h2 className="text-muted">{Strings.PLAYBOOK_CI_SUBTITLE}</h2>
                 <br></br>
                 <HeadlineSummaryBulletImgInset
                     headline={Strings.PLAYBOOK_THREE_ENV_TEST}
@@ -275,7 +286,7 @@ function App() {
                     source={Strings.PLAYBOOK_APP_TRUNK_SOURCE}
                     sourceLink={Strings.URL_TRUNK} />
                 <h1>{Strings.PLAYBOOK_AUTOMATED_TESTING}</h1>
-                <h2 class="text-muted">{Strings.PLAYBOOK_AUTOMATED_TESTING_SUBTITLE}</h2>
+                <h2 className="text-muted">{Strings.PLAYBOOK_AUTOMATED_TESTING_SUBTITLE}</h2>
                 <br></br>
                 <HeadlineSummaryBulletImgInset
                     headline={Strings.PLAYBOOK_TEST_PYRAMID_HEADLINE}
@@ -303,10 +314,10 @@ function App() {
                     sourceLink={Strings.URL_ANDROID_TESTING_STRATEGY} />    
             </Col>
         </Row>
-        <h2 class="display-2" id="languages">{Strings.LANGUAGES_TITLE}</h2>
+        <h2 className="display-2" id="languages">{Strings.LANGUAGES_TITLE}</h2>
         <Row className="mt-5 mb-5">
           <Col className="justify-content-around">
-            <h1 class="text-muted">{Strings.LANGUAGES_COMPUTER}</h1>
+            <h1 className="text-muted">{Strings.LANGUAGES_COMPUTER}</h1>
             <h1>{Strings.LANGUAGES_KOTLIN}</h1>
             <h2>{Strings.LANGUAGES_JAVA}</h2>
             <h3>{Strings.LANGUAGES_DART}</h3>
@@ -314,13 +325,13 @@ function App() {
             <h5>{Strings.TOOLS_TITLE}</h5>
             <p>{Strings.TOOLS}</p>
             <br></br>
-            <h1 class="text-muted">{Strings.LANGUAGES_HUMAN}</h1>
+            <h1 className="text-muted">{Strings.LANGUAGES_HUMAN}</h1>
             <h1>{Strings.LANGUAGES_ENGLISH}</h1>
             <h2>{Strings.LANGUAGES_FRENCH}</h2>
             <h3>{Strings.LANGUAGES_JAPANESE}</h3>
           </Col>
         </Row>
-        <h2 class="display-2" id="languages">{Strings.THANKS}</h2>
+        <h2 className="display-2" id="languages">{Strings.THANKS}</h2>
         <Row>
             <Col className="justify-content-around">
             <LeftAlignedImageContentRow

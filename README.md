@@ -4,7 +4,7 @@
 https://vrickey123.github.io/
 
 ## Built with React-Bootstrap
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app) and [React-Bootstrap](https://react-bootstrap.github.io/).
+This project is built with [Vite](https://vite.dev/) and [React-Bootstrap](https://react-bootstrap.github.io/).
 
 ### Local Environment
 - `npm start`
