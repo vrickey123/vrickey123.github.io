@@ -167,7 +167,7 @@ export default {
     PLAYBOOK_UNIDIRECTIONAL_TRADEOFFS : { label : "Tradeoffs", text : "Assumes that the data from the API is domain-specific and pre-formatted by backend middleware. For this reason, it works well with type-safe schemas GraphQL federated graphs. However, it is not suited for re-modeling the domain on the client-side." },
     PLAYBOOK_CLEAN_TITLE : "Clean Architecture",
     PLAYBOOK_CLEAN_SUBTITLE : "App, Feature, Feature-API, Feature-Data, Core",
-    PLAYBOOK_CLEAN_KNOWN_FOR : { label : "Known For", text : "Following Uncle Bob's clean architecture adopted by Google around 2015." },
+    PLAYBOOK_CLEAN_KNOWN_FOR : { label : "Known For", text : "Following Uncle Bob's clean architecture adopted by Android Architecture Components in 2017." },
     PLAYBOOK_CLEAN_PROS : { label : "Pros", text : "Features fully own their data, domain, and UI; independent of Core. This can be beneficial if API network data must be heavily re-modeled to the domain on the client." },
     PLAYBOOK_CLEAN_TRADEOFFS : { label : "Tradeoffs", text : "Unlike Pure Unidirectional, the project module structure of feature, feature-api, and feature-data has horizontal dependencies. This can make the data that sets a simple Card headline fairly complex." },
     PLAYBOOK_CI : "Continuous Delivery",
