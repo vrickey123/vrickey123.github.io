@@ -59,6 +59,7 @@ function App() {
             <p className="lead">{Strings.ABOUT_DESCRIPTION}</p>
             <p>{Strings.ABOUT_DESCRIPTION_P1}</p>
             <p>{Strings.ABOUT_DESCRIPTION_P2}</p>
+            <p>{Strings.ABOUT_DESCRIPTION_P3}</p>
           </Col>
         </Row>
         <h2 className="display-2" id="wsj">{Strings.WSJ}</h2>
