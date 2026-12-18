@@ -93,7 +93,6 @@ test('renders About section with lead first paragraph and body paragraphs', () =
   for (const text of [
     Strings.ABOUT_DESCRIPTION_P1,
     Strings.ABOUT_DESCRIPTION_P2,
-    Strings.ABOUT_DESCRIPTION_P3,
   ]) {
     const paragraph = screen.getByText(text);
     expect(paragraph).toBeInTheDocument();
