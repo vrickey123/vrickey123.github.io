@@ -7,6 +7,8 @@ https://vrickey123.github.io/
 This project is built with [Vite](https://vite.dev/) and [React-Bootstrap](https://react-bootstrap.github.io/).
 
 ### Local Environment
+- Node.js `^22.22.2`, `^24.15.0`, or `>=26.0.0` (LTS)
+- `npm ci`
 - `npm start`
 
 ### Local Build
