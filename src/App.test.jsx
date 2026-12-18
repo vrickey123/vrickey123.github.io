@@ -83,3 +83,20 @@ test('renders all Open Source and Discovery card titles', () => {
   expect(cardTitles).toEqual(expectedCardTitles);
 });
 
+test('renders About section with lead first paragraph and body paragraphs', () => {
+  render(<App />);
+
+  const leadParagraph = screen.getByText(Strings.ABOUT_DESCRIPTION);
+  expect(leadParagraph).toBeInTheDocument();
+  expect(leadParagraph).toHaveClass('lead');
+
+  for (const text of [
+    Strings.ABOUT_DESCRIPTION_P1,
+    Strings.ABOUT_DESCRIPTION_P2,
+    Strings.ABOUT_DESCRIPTION_P3,
+  ]) {
+    const paragraph = screen.getByText(text);
+    expect(paragraph).toBeInTheDocument();
+    expect(paragraph).not.toHaveClass('lead');
+  }
+});
